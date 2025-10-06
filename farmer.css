@@ -1,0 +1,114 @@
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #F9FBE7; /* soft cream */
+    color: #333333;
+}
+
+/* Top Section */
+.Top-box {
+    background: url(background.webp);
+    background-size: cover;
+    height: 50vh;
+    text-align: center;
+    padding: 0;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.heading {
+    color: #2E7D32; /* primary organic green */
+    font-size: 3rem;
+    font-weight: 700;
+}
+.heading1, .heading2 {
+    color: #444444;
+    font-size: 1.2rem;
+}
+
+/* Middle Section */
+.heading3 {
+    color: #2E7D32;
+    text-align: center;
+    font-size: 2rem;
+    margin-top: 1rem;
+}
+
+.middle {
+    background: url(bacground2.jpg);
+    background-size: cover;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    padding: 2rem;
+}
+
+/* Cards */
+.card1 {
+    background-color: white;
+    width: 250px;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card1:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+.farm1 {
+    height: 150px;
+    width: 100%;
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+/* Buttons */
+.icon2 {
+    background-color: #FF9800;
+    border-radius: 1rem;
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: medium;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+.icon2:hover {
+    background-color: #E65100;
+}
+
+/* Location & Info */
+.location {
+    color: #2E7D32;
+    font-size: medium;
+    font-weight: 500;
+}
+
+/* Footer */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #1B5E20; /* deep green */
+    padding: 30px 50px;
+    flex-wrap: wrap;
+    color: #E8F5E9;
+}
+.footer-column h3 {
+    color: #A5D6A7;
+    margin-bottom: 10px;
+}
+.footer-column ul {
+    padding: 0;
+    list-style: none;
+}
+.footer-column ul li {
+    margin: 5px 0;
+    cursor: pointer;
+}
+.footer-column ul li:hover {
+    text-decoration: underline;
+}

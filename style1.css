@@ -1,0 +1,123 @@
+.Top-box {
+    background: url(background.webp);
+    background-size: cover;
+    height: 50vh;
+    text-align: center;
+    padding: 0%;
+    border-radius: 1rem;
+    
+    
+}
+.heading {
+    color: greenyellow;
+}
+.heading1 {
+    color: black;
+}
+.heading2 {
+    color: black;
+}
+.heading3 {
+    color: green;
+    text-align: center;
+}
+.middle {
+    background: url(bacground2.jpg);
+    background-size: cover;
+    height: 50%vh;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    
+}
+.farm1 {
+    background-color: white;
+    height: 150px;
+    width: 250px;
+    
+    padding-right: 1rem;
+}
+.card1 {
+    background-color: white;
+    width: 250px;
+    border-radius:0.5rem ;
+    padding: 1rem;
+    margin-left: 1.5rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    padding-right: 1rem;
+    
+
+
+}
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-right: 1rem;
+}
+.ion {
+    height: 1rem;
+    width: 1rem;
+    padding-right: 0.5rem;
+}
+.icon {
+    height: 1rem;
+    width: 1rem;
+    padding-right: 0.5rem;
+
+}
+.icon1 {
+     height: 1rem;
+    width: 0.5rem;
+    padding-right: 0.5rem;
+
+}
+.icon2 {
+    background-color: yellowgreen;
+    border-radius: 1rem;
+    color: white;
+    padding: 0.5rem 1rem 0.5rem 1rem;
+    font-size: large;
+    
+}
+.location {
+    color: rgb(10, 246, 10);
+    font-size: medium;
+}
+
+
+
+
+.footer1{
+    color: lawngreen;
+    align-content: center;
+    justify-content: center;
+    grid-row: inherit;
+    display: grid;
+    
+}
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: white;
+    padding: 20px 40px;
+    flex-wrap: wrap;
+}
+.footer-column {
+    width: 30%;
+    min-width: 200px;
+    
+}
+.footer-column h3 {
+    color: lawngreen;
+    margin-bottom: 10px;
+}
+.footer-column ul{
+    padding: 0;
+}
+.footer-column ul li{
+    margin:5px 0;
+}
+

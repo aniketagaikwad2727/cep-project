@@ -1,0 +1,53 @@
+.fixed{
+    background-image: url(background5.jpg);
+    height: 50vh;
+    background-size: cover;
+    color: black;
+    text-align: center;
+    justify-content: center;
+    border-radius: 20px;
+    position:absolute;
+    position: sticky;
+    width: 100%;
+}
+
+.info{
+    text-align: center;
+    background-color: gainsboro;
+    
+    
+}
+
+.card-container {
+    background-color: #5F8D72
+;
+    border-radius: 0.5rem;
+    display: flex;            
+    flex-wrap: wrap;   
+    gap: 1rem;                /* Space between cards */
+     justify-content: center; /* Center cards horizontally */
+}
+
+
+.card{
+   
+   margin-top: 1rem;
+  
+   border-radius: 20px;
+   border-radius: 20px;
+   background-color: white;
+   padding-bottom: 2rem;
+}
+
+.images{
+    width: 250px;
+    height: 200px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.btn{
+    border-radius: 30%;
+    background-color: greenyellow;
+    padding:0 1rem 0 1rem ;
+}

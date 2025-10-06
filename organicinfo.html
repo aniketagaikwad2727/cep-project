@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organic Farming - Sustainable Agriculture Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .hero-icons {
+            margin-top: 2rem;
+            font-size: 2rem;
+        }
+        
+        .hero-icons span {
+            margin: 0 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-icons span:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .hero-icons span:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        .section {
+            padding: 4rem 0;
+            margin: 2rem 0;
+        }
+        
+        .section:nth-child(even) {
+            background: rgba(255,255,255,0.7);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            color: #2d5016;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #4a7c59, #7cb342);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: #7cb342;
+        }
+        
+        .card h3 {
+            color: #2d5016;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3::before {
+            content: '🌱';
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .image-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .image-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #7cb342, #4a7c59);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .image-card p {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: #2d5016;
+        }
+        
+        .mentor-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mentor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4a7c59, #7cb342, #8bc34a);
+        }
+        
+        .mentor-card:hover {
+            transform: translateY(-5px);
+            border-color: #7cb342;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .mentor-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mentor-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4a7c59, #7cb342);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-right: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .mentor-info h3 {
+            color: #2d5016;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .mentor-role {
+            color: #7cb342;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .mentor-details {
+            margin: 1.5rem 0;
+        }
+        
+        .mentor-details p {
+            margin-bottom: 0.8rem;
+            color: #555;
+        }
+        
+        .contact-info {
+            background: rgba(123, 179, 66, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #7cb342;
+        }
+        
+        .contact-info strong {
+            color: #2d5016;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .benefits-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #7cb342;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .practice-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid #7cb342;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .practice-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .practice-item h4 {
+            color: #2d5016;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+        
+        footer {
+            background: #2d5016;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        footer p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section h2 {
+                font-size: 2rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mentor-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .mentor-avatar {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Organic Farming</h1>
+            <p>Sustainable Agriculture for a Healthier Future</p>
+            <div class="hero-icons">
+                <span>🌱</span>
+                <span>🌾</span>
+                <span>🦋</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2>What is Organic Farming?</h2>
+            <div class="card">
+                <p style="font-size: 1.2rem; text-align: center; margin-bottom: 2rem;">Organic farming is a method of crop and livestock production that involves much more than choosing not to use pesticides, fertilizers, genetically modified organisms, antibiotics and growth hormones.</p>
+                
+                <div class="practices-grid">
+                    <div class="practice-item">
+                        <h4>🌿 Natural Methods</h4>
+                        <p>Uses natural processes and materials to enhance agricultural productivity while maintaining ecological balance.</p>
+                    </div>
+                    <div class="practice-item">
+                        <h4>🚫 No Chemicals</h4>
+                        <p>Avoids synthetic pesticides, herbicides, fertilizers, and genetically modified organisms.</p>
+                    </div>
+                    <div class="practice-item">
+                        <h4>🔄 Sustainable Practices</h4>
+                        <p>Focuses on renewable resources and conservation of soil and water to enhance environmental quality.</p>
+                    </div>
+                    <div class="practice-item">
+                        <h4>🐝 Biodiversity</h4>
+                        <p>Promotes biodiversity and biological cycles to maintain ecosystem health.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Step-by-Step Guide to Start Organic Farming</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Step 1: Site Selection & Planning</h3>
+                    <ul class="benefits-list">
+                        <li>Choose a location with good drainage and adequate sunlight (6-8 hours daily)</li>
+                        <li>Test soil pH (ideal range: 6.0-7.0 for most crops)</li>
+                        <li>Check water quality and availability</li>
+                        <li>Plan crop rotation schedule</li>
+                        <li>Design farm layout with paths and irrigation</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 2: Soil Preparation</h3>
+                    <ul class="benefits-list">
+                        <li>Remove weeds and debris naturally</li>
+                        <li>Add organic compost (2-3 inches thick)</li>
+                        <li>Incorporate aged manure into soil</li>
+                        <li>Use green manure crops (legumes) to fix nitrogen</li>
+                        <li>Avoid tilling when soil is too wet</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 3: Seed Selection</h3>
+                    <ul class="benefits-list">
+                        <li>Choose certified organic seeds</li>
+                        <li>Select disease-resistant varieties</li>
+                        <li>Use heirloom varieties when possible</li>
+                        <li>Save seeds from best plants for next season</li>
+                        <li>Source from reputable organic suppliers</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 4: Planting & Spacing</h3>
+                    <ul class="benefits-list">
+                        <li>Follow proper spacing guidelines for each crop</li>
+                        <li>Plant companion crops together (tomatoes + basil)</li>
+                        <li>Use succession planting for continuous harvest</li>
+                        <li>Plant cover crops in off-season</li>
+                        <li>Create diverse polyculture systems</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 5: Natural Fertilization</h3>
+                    <ul class="benefits-list">
+                        <li>Apply compost regularly (every 3-4 weeks)</li>
+                        <li>Use organic fertilizers (bone meal, kelp meal)</li>
+                        <li>Apply liquid organic fertilizers (fish emulsion)</li>
+                        <li>Practice vermicomposting for nutrient-rich castings</li>
+                        <li>Implement crop rotation to maintain soil fertility</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 6: Pest & Disease Management</h3>
+                    <ul class="benefits-list">
+                        <li>Encourage beneficial insects (ladybugs, bees)</li>
+                        <li>Use neem oil for natural pest control</li>
+                        <li>Install physical barriers (row covers)</li>
+                        <li>Practice companion planting for pest deterrence</li>
+                        <li>Remove affected plants promptly</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Essential Organic Farming Techniques</h2>
+            <div class="practices-grid">
+                <div class="practice-item">
+                    <h4>🔄 Crop Rotation</h4>
+                    <p><strong>Year 1:</strong> Nitrogen-fixing crops (beans, peas)<br>
+                    <strong>Year 2:</strong> Heavy feeders (tomatoes, corn)<br>
+                    <strong>Year 3:</strong> Light feeders (herbs, root vegetables)<br>
+                    <strong>Year 4:</strong> Soil builders (cover crops)</p>
+                </div>
+                
+                <div class="practice-item">
+                    <h4>🍂 Composting Process</h4>
+                    <p><strong>Materials:</strong> Brown (carbon) + Green (nitrogen) in 3:1 ratio<br>
+                    <strong>Method:</strong> Layer materials, maintain moisture, turn weekly<br>
+                    <strong>Timeline:</strong> 3-6 months for finished compost<br>
+                    <strong>Temperature:</strong> 140-160°F for pathogen elimination</p>
+                </div>
+                
+                <div class="practice-item">
+                    <h4>🌾 Cover Cropping</h4>
+                    <p><strong>Winter:</strong> Rye, wheat, crimson clover<br>
+                    <strong>Summer:</strong> Buckwheat, cowpeas, sunflower<br>
+                    <strong>Benefits:</strong> Prevents erosion, adds organic matter<br>
+                    <strong>Management:</strong> Mow before seed set, incorporate into soil</p>
+                </div>
+                
+                <div class="practice-item">
+                    <h4>💧 Water Management</h4>
+                    <p><strong>Drip Irrigation:</strong> Reduces water waste by 50%<br>
+                    <strong>Mulching:</strong> Retains moisture, suppresses weeds<br>
+                    <strong>Timing:</strong> Water early morning or evening<br>
+                    <strong>Collection:</strong> Harvest rainwater for irrigation</p>
+                </div>
+                
+                <div class="practice-item">
+                    <h4>🐛 Integrated Pest Management</h4>
+                    <p><strong>Prevention:</strong> Healthy soil = healthy plants<br>
+                    <strong>Monitoring:</strong> Weekly inspection for early detection<br>
+                    <strong>Biological:</strong> Release beneficial predators<br>
+                    <strong>Organic Sprays:</strong> Soap, oil, botanical extracts</p>
+                </div>
+                
+                <div class="practice-item">
+                    <h4>🌱 Companion Planting</h4>
+                    <p><strong>Three Sisters:</strong> Corn, beans, squash together<br>
+                    <strong>Pest Control:</strong> Marigolds repel harmful insects<br>
+                    <strong>Nitrogen Fixation:</strong> Legumes benefit neighboring plants<br>
+                    <strong>Space Utilization:</strong> Vertical and ground cover combinations</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- <section class="section">
+            <h2>Organic Farming Images</h2>
+            <div class="image-gallery">
+                <div class="image-card">
+                    <div class="image-placeholder">🌱</div>
+                    <p>Organic Seedling Growth</p>
+                </div>
+                <div class="image-card">
+                    <div class="image-placeholder">🍂</div>
+                    <p>Compost Preparation</p>
+                </div>
+                <div class="image-card">
+                    <div class="image-placeholder">🐛</div>
+                    <p>Beneficial Insects</p>
+                </div>
+                <div class="image-card">
+                    <div class="image-placeholder">🌾</div>
+                    <p>Crop Rotation Fields</p>
+                </div>
+                <div class="image-card">
+                    <div class="image-placeholder">💧</div>
+                    <p>Drip Irrigation System</p>
+                </div>
+                <div class="image-card">
+                    <div class="image-placeholder">🥕</div>
+                    <p>Organic Harvest</p>
+                </div>
+            </div>
+        </section> -->
+
+        <section class="section">
+            <h2>Benefits of Organic Farming</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Environmental Benefits</h3>
+                    <ul class="benefits-list">
+                        <li>Reduces soil and water contamination</li>
+                        <li>Preserves biodiversity and ecosystem health</li>
+                        <li>Decreases greenhouse gas emissions</li>
+                        <li>Improves soil structure and fertility</li>
+                        <li>Protects beneficial insects and wildlife</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Health Benefits</h3>
+                    <ul class="benefits-list">
+                        <li>No harmful chemical residues</li>
+                        <li>Higher nutritional content</li>
+                        <li>Better taste and flavor</li>
+                        <li>Safer for farmers and consumers</li>
+                        <li>Supports immune system health</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Economic Benefits</h3>
+                    <ul class="benefits-list">
+                        <li>Premium prices for organic products</li>
+                        <li>Lower input costs over time</li>
+                        <li>Reduced healthcare expenses</li>
+                        <li>Job creation in rural areas</li>
+                        <li>Long-term soil productivity</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Seasonal Organic Farming Calendar</h2>
+            <div class="practices-grid">
+                <div class="practice-item">
+                    <h4>🌸 Spring (March-May)</h4>
+                    <p><strong>Tasks:</strong> Soil preparation, seed starting, transplanting<br>
+                    <strong>Crops:</strong> Lettuce, peas, radishes, spinach<br>
+                    <strong>Activities:</strong> Compost application, pest monitoring<br>
+                    <strong>Focus:</strong> Ground preparation and early plantings</p>
+                </div>
+                
+                <div class="practice-item">
+                    <h4>☀️ Summer (June-August)</h4>
+                    <p><strong>Tasks:</strong> Regular watering, harvesting, pest control<br>
+                    <strong>Crops:</strong> Tomatoes, peppers, cucumbers, beans<br>
+                    <strong>Activities:</strong> Mulching, pruning, succession planting<br>
+                    <strong>Focus:</strong> Maintenance and continuous harvest</p>
+                </div>
+                
+                <div class="practice-item">
+                    <h4>🍂 Fall (September-November)</h4>
+                    <p><strong>Tasks:</strong> Final harvest, soil amendment, planning<br>
+                    <strong>Crops:</strong> Root vegetables, brassicas, winter squash<br>
+                    <strong>Activities:</strong> Cover crop planting, tool maintenance<br>
+                    <strong>Focus:</strong> Preparation for winter season</p>
+                </div>
+                
+                <div class="practice-item">
+                    <h4>❄️ Winter (December-February)</h4>
+                    <p><strong>Tasks:</strong> Planning, seed ordering, equipment repair<br>
+                    <strong>Crops:</strong> Storage crops, greenhouse vegetables<br>
+                    <strong>Activities:</strong> Education, market research, budgeting<br>
+                    <strong>Focus:</strong> Rest period and next season preparation</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Expert Organic Farming Mentors</h2>
+            <div class="grid">
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <div class="mentor-avatar">👨‍🌾</div>
+                        <div class="mentor-info">
+                            <h3>Dr. Rajesh Kumar</h3>
+                            <div class="mentor-role">Organic Agriculture Specialist</div>
+                        </div>
+                    </div>
+                    <div class="mentor-details">
+                        <p><strong>Experience:</strong> 15+ years in organic farming and sustainable agriculture</p>
+                        <p><strong>Expertise:</strong> Soil health, crop rotation, natural pest management</p>
+                        <p><strong>Specialization:</strong> Transition from conventional to organic farming</p>
+                        <p><strong>Languages:</strong> Hindi, English, Marathi</p>
+                    </div>
+                    <div class="contact-info">
+                        <p><strong>Contact:</strong> rajesh.organic@farmmentor.in</p>
+                        <p><strong>Phone:</strong> +91-9876543210</p>
+                        <p><strong>Location:</strong> Pune, Maharashtra</p>
+                    </div>
+                </div>
+
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <div class="mentor-avatar">👩‍🌾</div>
+                        <div class="mentor-info">
+                            <h3>Priya Sharma</h3>
+                            <div class="mentor-role">Sustainable Farming Consultant</div>
+                        </div>
+                    </div>
+                    <div class="mentor-details">
+                        <p><strong>Experience:</strong> 12+ years in organic vegetable cultivation</p>
+                        <p><strong>Expertise:</strong> Composting, water management, greenhouse farming</p>
+                        <p><strong>Specialization:</strong> Small-scale organic farming for beginners</p>
+                        <p><strong>Languages:</strong> Hindi, English, Gujarati</p>
+                    </div>
+                    <div class="contact-info">
+                        <p><strong>Contact:</strong> priya.sustainable@greenfarm.co.in</p>
+                        <p><strong>Phone:</strong> +91-9988776655</p>
+                        <p><strong>Location:</strong> Nashik, Maharashtra</p>
+                    </div>
+                </div>
+
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <div class="mentor-avatar">👨‍🔬</div>
+                        <div class="mentor-info">
+                            <h3>Dr. Arun Patel</h3>
+                            <div class="mentor-role">Soil Health Expert</div>
+                        </div>
+                    </div>
+                    <div class="mentor-details">
+                        <p><strong>Experience:</strong> 20+ years in agricultural research and extension</p>
+                        <p><strong>Expertise:</strong> Soil testing, organic fertilizers, crop nutrition</p>
+                        <p><strong>Specialization:</strong> Scientific approach to organic farming</p>
+                        <p><strong>Languages:</strong> Hindi, English, Tamil</p>
+                    </div>
+                    <div class="contact-info">
+                        <p><strong>Contact:</strong> dr.arun@soilhealth.org</p>
+                        <p><strong>Phone:</strong> +91-9123456789</p>
+                        <p><strong>Location:</strong> Bangalore, Karnataka</p>
+                    </div>
+                </div>
+
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <div class="mentor-avatar">🌾</div>
+                        <div class="mentor-info">
+                            <h3>Sunita Devi</h3>
+                            <div class="mentor-role">Women's Cooperative Leader</div>
+                        </div>
+                    </div>
+                    <div class="mentor-details">
+                        <p><strong>Experience:</strong> 10+ years in community-based organic farming</p>
+                        <p><strong>Expertise:</strong> Traditional practices, seed preservation, marketing</p>
+                        <p><strong>Specialization:</strong> Women empowerment through organic farming</p>
+                        <p><strong>Languages:</strong> Hindi, English, Punjabi</p>
+                    </div>
+                    <div class="contact-info">
+                        <p><strong>Contact:</strong> sunita.coop@womenorganicfarm.in</p>
+                        <p><strong>Phone:</strong> +91-9345678901</p>
+                        <p><strong>Location:</strong> Chandigarh, Punjab</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Start Your Organic Journey?</h2>
+            <p>Join thousands of farmers who have transformed their agricultural practices and improved their livelihoods through organic farming. Connect with our mentors today!</p>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Organic Farming Guide. Growing sustainably for a better tomorrow.</p>
+        </div>
+    </footer>
+</body>
+</html>-section {
+            background: linear-gradient(135deg, #4a7c59, #7cb342);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .cta

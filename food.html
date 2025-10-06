@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Farmer Marketplace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4a7c59 0%, #4a7c59 100%);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .fixed {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .fixed h1 {
+            color: #2d3748;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .fixed h4 {
+            color: #4a5568;
+            font-size: 1.2em;
+            font-weight: 400;
+        }
+
+        .info {
+            padding: 0 20px;
+        }
+
+        .info h1 {
+            color: white;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .images {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2d3748;
+            padding: 15px 20px 5px;
+        }
+
+        .card-info {
+            color: #718096;
+            font-size: 0.95em;
+            padding: 0 20px 15px;
+        }
+
+        .btn {
+            width: calc(100% - 40px);
+            margin: 0 20px 20px;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .cart-count {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #f56565;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(245, 101, 101, 0.4);
+            z-index: 101;
+        }
+
+        @media (max-width: 768px) {
+            .fixed h1 {
+                font-size: 1.8em;
+            }
+
+            .info h1 {
+                font-size: 1.6em;
+            }
+
+            .card-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-count" id="cartCount">Cart: 0 items</div>
+    
+    <div class="main">
+        <div class="fixed">
+            <h1>🌱 Fresh Vegetables & Fruits</h1>
+            <h4>Direct from Farmer to Your Table</h4>
+        </div>
+        
+        <div class="info">
+            <h1>🥬 Fresh Vegetables</h1>
+            <div class="card-container">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1613881553903-4543f5f2cac9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="images" alt="Brinjal">
+                    <p class="card-title">Brinjal</p>
+                    <p class="card-info">Farmer: Prasad Shewale</p>
+                    <button class="btn" onclick="addToCart('Brinjal')">Add to Cart</button>
+                </div>
+               
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1590165482129-1b8b27698780?w=400&h=300&fit=crop" class="images" alt="Beetroot">
+                    <p class="card-title">Potato</p>
+                    <p class="card-info">Farmer: Soham Auti</p>
+                    <button class="btn" onclick="addToCart('Beetroot')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c3BpbmFjaHxlbnwwfHwwfHx8MA%3D%3D" class="images" alt="Broccoli">
+                    <p class="card-title">spinach</p>
+                    <p class="card-info">Farmer: Danish Raval</p>
+                    <button class="btn" onclick="addToCart('Broccoli')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&h=300&fit=crop" class="images" alt="Carrots">
+                    <p class="card-title">Carrots</p>
+                    <p class="card-info">Farmer: Darshan Khumbhar</p>
+                    <button class="btn" onclick="addToCart('Carrots')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1546860255-95536c19724e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y2hpbGxpfGVufDB8fDB8fHww" class="images" alt="Chili">
+                    <p class="card-title">Chili</p>
+                    <p class="card-info">Farmer: Kartik Patil</p>
+                    <button class="btn" onclick="addToCart('Chili')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop" class="images" alt="Corn">
+                    <p class="card-title">Corn</p>
+                    <p class="card-info">Farmer: Darshan Raval</p>
+                    <button class="btn" onclick="addToCart('Corn')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=400&h=300&fit=crop" class="images" alt="Cucumber">
+                    <p class="card-title">Cucumber</p>
+                    <p class="card-info">Farmer: Om Jadhav</p>
+                    <button class="btn" onclick="addToCart('Cucumber')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400&h=300&fit=crop" class="images" alt="Capsicum">
+                    <p class="card-title">Capsicum</p>
+                    <p class="card-info">Farmer: Rushi Dhobale</p>
+                    <button class="btn" onclick="addToCart('Capsicum')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1508302730834-a3786a6c951d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="images" alt="Drumstick">
+                    <p class="card-title">Cabbage</p>
+                    <p class="card-info">Farmer: Kanifnath Dhobale</p>
+                    <button class="btn" onclick="addToCart('Drumstick')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1664289242854-e99d345cfa92?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="images" alt="Lady Finger">
+                    <p class="card-title">Lady Finger</p>
+                    <p class="card-info">Farmer: Ajay Dhobale</p>
+                    <button class="btn" onclick="addToCart('Lady Finger')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1605185189315-fc269c231e41?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bGVtb258ZW58MHx8MHx8fDA%3D" class="images" alt="Lemon">
+                    <p class="card-title">Lemon</p>
+                    <p class="card-info">Farmer: Aniket Gaikwad</p>
+                    <button class="btn" onclick="addToCart('Lemon')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop" class="images" alt="Potato">
+                    <p class="card-title">Potato</p>
+                    <p class="card-info">Farmer: Yash Deshmukh</p>
+                    <button class="btn" onclick="addToCart('Potato')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1508747703725-719777637510?w=400&h=300&fit=crop" class="images" alt="Red Onions">
+                    <p class="card-title">Red Onions</p>
+                    <p class="card-info">Farmer: Gaurav Gajare</p>
+                    <button class="btn" onclick="addToCart('Red Onions')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400&h=300&fit=crop" class="images" alt="Tomato">
+                    <p class="card-title">Tomato</p>
+                    <p class="card-info">Farmer: Vivek Kachare</p>
+                    <button class="btn" onclick="addToCart('Tomato')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1630921121767-81e86d066a5d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8TXVzaHJvb218ZW58MHx8MHx8fDA%3D" class="images" alt="Turnip">
+                    <p class="card-title">Mushroom</p>
+                    <p class="card-info">Farmer: Ajinkya Bhor</p>
+                    <button class="btn" onclick="addToCart('Turnip')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <img src="https://plus.unsplash.com/premium_photo-1675365780148-a00379c54123?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c3dlZXQlMjBwb3RhdG98ZW58MHx8MHx8fDA%3D" class="images" alt="Turnip">
+                    <p class="card-title">Sweet Potato</p>
+                    <p class="card-info">Farmer: Ajinkya Bhor</p>
+                    <button class="btn" onclick="addToCart('Turnip')">Add to Cart</button>
+                </div>
+            </div>
+            
+            <h1>🍎 Fresh Fruits</h1>
+            <div class="card-container">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&h=300&fit=crop" class="images" alt="Banana">
+                    <p class="card-title">Banana</p>
+                    <p class="card-info">Farmer: Prajwal Patil</p>
+                    <button class="btn" onclick="addToCart('Banana')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1527325678964-54921661f888?w=400&h=300&fit=crop" class="images" alt="Dragon Fruit">
+                    <p class="card-title">Dragon Fruit</p>
+                    <p class="card-info">Farmer: Milind Sable</p>
+                    <button class="btn" onclick="addToCart('Dragon Fruit')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?w=400&h=300&fit=crop" class="images" alt="Guava">
+                    <p class="card-title">Guava</p>
+                    <p class="card-info">Farmer: Darshan Mule</p>
+                    
+                    <p class="card-info">Price: 100</p>
+                    <button class="btn" onclick="addToCart('Guava')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1585059895524-72359e06133a?w=400&h=300&fit=crop" class="images" alt="Kiwi">
+                    <p class="card-title">Kiwi</p>
+                    <p class="card-info">Farmer: Ram Sharma</p>
+                    <button class="btn" onclick="addToCart('Kiwi')">Add to Cart</button>
+                </div>
+
+                <div class="card">
+                    <img src="https://plus.unsplash.com/premium_photo-1724255994628-dceb76a829e8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8UGluZWFwcGxlfGVufDB8fDB8fHww" class="images" alt="Dragon Fruit">
+                    <p class="card-title">Pineapple</p>
+                    <p class="card-info">Farmer: Milind Sable</p>
+                    <button class="btn" onclick="addToCart('Dragon Fruit')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop" class="images" alt="Mango">
+                    <p class="card-title">Mango</p>
+                    <p class="card-info">Farmer: Sujit Gajare</p>
+                    <button class="btn" onclick="addToCart('Mango')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1539519532614-723937382b86?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Z3JhcGVzfGVufDB8fDB8fHww" class="images" alt="Grapes">
+                    <p class="card-title">Grapes</p>
+                    <p class="card-info">Farmer: Darshan Raval</p>
+                    <button class="btn" onclick="addToCart('Grapes')">Add to Cart</button>
+                </div>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2F0ZXJtZWxvbnxlbnwwfHwwfHx8MA%3D%3D" class="images" alt="Watermelon">
+                    <p class="card-title">Watermelon</p>
+                    <p class="card-info">Farmer: Pranav Pawar</p>
+                    <button class="btn" onclick="addToCart('Watermelon')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = {};
+        
+        function addToCart(item) {
+            if (cart[item]) {
+                cart[item]++;
+            } else {
+                cart[item] = 1;
+            }
+            updateCartDisplay();
+            showNotification(item);
+        }
+        
+        function updateCartDisplay() {
+            const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
+            document.getElementById('cartCount').textContent = `Cart: ${totalItems} items`;
+        }
+        
+        function showNotification(item) {
+            const notification = document.createElement('div');
+            notification.textContent = `${item} added to cart!`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: #48bb78;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
